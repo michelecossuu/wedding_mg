@@ -55,14 +55,17 @@
       Math.floor(diff / 1e3) % 60
     ];
     return (
-      <div className="countdown">
-        {parts.map((v, i) => (
-          <div className="countdown-cell" key={i}>
-            <div className="countdown-value">{String(v)}</div>
-            <div className="countdown-label">{t.countdown[i]}</div>
-          </div>
-        ))}
-      </div>
+      <>
+        <p className="countdown-title">{t.countdownTitle}</p>
+        <div className="countdown">
+          {parts.map((v, i) => (
+            <div className="countdown-cell" key={i}>
+              <div className="countdown-value">{String(v)}</div>
+              <div className="countdown-label">{t.countdown[i]}</div>
+            </div>
+          ))}
+        </div>
+      </>
     );
   }
 

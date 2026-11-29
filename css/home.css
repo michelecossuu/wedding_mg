@@ -55,10 +55,16 @@
 }
 
 /* Conto alla rovescia */
+.countdown-title {
+  margin: clamp(32px, 4vw, 44px) 0 0;
+  font-size: 17px;
+  font-style: italic;
+  color: var(--c-text-soft);
+}
 .countdown {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 140px));
-  margin-top: clamp(32px, 4vw, 44px);
+  margin-top: 6px;
 }
 .countdown-cell {
   display: flex;

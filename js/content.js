@@ -114,6 +114,7 @@ window.CONTENT = {
       heroAlt: 'Marta e Giuliano con il cane, al tramonto sul mare di Alghero',
       homeIntro: 'Non vediamo l’ora di festeggiare con voi!',
       saveDate: 'DOMENICA 3 OTTOBRE 2027',
+      countdownTitle: 'Mancano',
       countdown: ['giorni', 'ore', 'minuti', 'secondi'],
       cta: 'CONFERMA LA TUA PRESENZA',
 
@@ -162,8 +163,9 @@ window.CONTENT = {
       languages: { it: 'Italiano', en: 'English' },
 
       heroAlt: 'Marta and Giuliano with their dog, at sunset by the sea in Alghero',
-      homeIntro: 'We can’t wait to celebrate with you.',
+      homeIntro: 'We can’t wait to celebrate with you!',
       saveDate: 'SUNDAY 3 OCTOBER 2027',
+      countdownTitle: 'Counting down',
       countdown: ['days', 'hours', 'minutes', 'seconds'],
       cta: 'CONFIRM YOUR ATTENDANCE',
 
