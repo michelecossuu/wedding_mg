@@ -28,9 +28,9 @@ window.CONTENT = {
       position: '50% 70%'
     },
     gift: {
-      iban: 'IT22 I035 8901 6000 1057 0831 324',
-      holder: 'Tidu Marta',
-      bank: 'Allianz Bank'
+      iban: 'IT17 J033 8501 6011 0000 1358 440',
+      holder: 'Giuliano Ortu, Marta Tidu',
+      bank: ''
     }
   },
 
