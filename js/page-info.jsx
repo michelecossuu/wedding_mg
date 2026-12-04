@@ -59,9 +59,8 @@
         </div>
         <div className="gift-details">
           <div className="iban-box">
-            <span className="iban-value">
-              <span className="iban-label">{IBAN_LABEL}</span>{iban}
-            </span>
+            <span className="iban-label">{IBAN_LABEL}</span>
+            <span className="iban-value">{iban}</span>
             <button type="button" className="icon-btn" onClick={copy} aria-label={label} title={label}>
               {copied ? <CheckIcon /> : <CopyIcon />}
             </button>

@@ -41,7 +41,11 @@
   pointer-events: none;
   user-select: none;
   filter: drop-shadow(0 0 .35vw rgba(251, 249, 246, .6));
+  opacity: 0;
+  transition: opacity 1.2s ease;
 }
+.hero--flowers .hero-flower { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .hero-flower { transition: none; } }
 
 /* Intro */
 .home-intro {

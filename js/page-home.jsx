@@ -23,9 +23,12 @@
 
   function Hero({ t }) {
     const [img, setImg] = useState(null);
+    // Fiori caricati (o falliti): quando ci sono tutti compaiono insieme con una dissolvenza
+    const [ready, setReady] = useState(0);
+    const done = () => setReady(n => n + 1);
     const hero = C.config.hero;
     return (
-      <section className="hero">
+      <section className={'hero' + (ready >= FLOWERS.length ? ' hero--flowers' : '')}>
         <div className="hero-mat">
           <div className="hero-photo">
             <picture>
@@ -50,6 +53,8 @@
             alt=""
             aria-hidden="true"
             decoding="async"
+            onLoad={done}
+            onError={done}
             style={rot ? { ...style, transform: 'rotate(' + rot + 'deg)' } : style}
           />
         ))}
