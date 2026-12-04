@@ -106,7 +106,7 @@ window.CONTENT = {
       htmlLang: 'it',
       metaTitle: 'Marta & Giuliano · 3 ottobre 2027 · Alghero',
       metaDescription: 'Il matrimonio di Marta e Giuliano ad Alghero, domenica 3 ottobre 2027.',
-      nav: { home: 'HOME', info: 'INFO MATRIMONIO', rsvp: 'RSVP', todo: 'COSA FARE' },
+      nav: { home: 'HOME', info: 'INFO MATRIMONIO', rsvp: 'RSVP', todo: 'UN GIRO AD ALGHERO' },
       langLabel: 'Cambia lingua',
       menuLabel: 'Menu',
       languages: { it: 'Italiano', en: 'English' },
@@ -149,7 +149,7 @@ window.CONTENT = {
       thanksText: 'Abbiamo ricevuto la tua risposta.',
       another: 'Invia un’altra risposta',
 
-      todoTitle: 'Cosa fare',
+      todoTitle: 'Un giro ad Alghero',
       todoSub: 'Qualche idea per chi si ferma qualche giorno in più ad Alghero e dintorni.',
       photoCredits: 'Foto da Wikimedia Commons:'
     },
@@ -157,7 +157,7 @@ window.CONTENT = {
       htmlLang: 'en',
       metaTitle: 'Marta & Giuliano · 3 October 2027 · Alghero',
       metaDescription: 'Marta and Giuliano’s wedding in Alghero, Sunday 3 October 2027.',
-      nav: { home: 'HOME', info: 'WEDDING INFO', rsvp: 'RSVP', todo: 'THINGS TO DO' },
+      nav: { home: 'HOME', info: 'WEDDING INFO', rsvp: 'RSVP', todo: 'WHILE IN ALGHERO' },
       langLabel: 'Change language',
       menuLabel: 'Menu',
       languages: { it: 'Italiano', en: 'English' },
@@ -200,7 +200,7 @@ window.CONTENT = {
       thanksText: 'We’ve received your reply.',
       another: 'Send another reply',
 
-      todoTitle: 'Things to do',
+      todoTitle: 'While in Alghero',
       todoSub: 'A few ideas for those staying a few extra days in and around Alghero.',
       photoCredits: 'Photos from Wikimedia Commons:'
     }
