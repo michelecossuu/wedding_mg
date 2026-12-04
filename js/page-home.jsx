@@ -1,42 +1,58 @@
-/* page-home.jsx — Home: foto hero con bagliore e bordi strappati, intro, countdown, CTA */
+/* page-home.jsx — Home: foto incorniciata con cornice floreale e bagliore del sole, intro, countdown, CTA */
 (() => {
   const { useState, useEffect } = React;
   const C = window.CONTENT;
   const TARGET = new Date(C.config.weddingDate).getTime();
 
-  function TornEdge({ position, filterId, seed }) {
-    return (
-      <svg className={'torn torn--' + position} viewBox="0 0 1600 200" preserveAspectRatio="none" aria-hidden="true">
-        <defs>
-          <filter id={filterId} filterUnits="userSpaceOnUse" x="-200" y="-200" width="2000" height="600">
-            <feTurbulence type="fractalNoise" baseFrequency="0.003 0.05" numOctaves="5" seed={seed}></feTurbulence>
-            <feDisplacementMap in="SourceGraphic" scale="110" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
-          </filter>
-        </defs>
-        <rect x="-100" y="115" width="1800" height="150" filter={'url(#' + filterId + ')'}></rect>
-      </svg>
-    );
-  }
+  // Cornice floreale (acquerelli della designer, assets/fiori/). Posizioni e larghezze in % del riquadro
+  // della foto (top/bottom sull'altezza, left/right/width sulla larghezza); rot in gradi, attorno al centro.
+  const FLOWERS = [
+    // mazzo in alto a sinistra
+    { f: 'ortensia-lilla', style: { left: '-9%', top: '-12%', width: '30%' }, rot: -8 },
+    { f: 'peonia-teal', style: { left: '14%', top: '-7%', width: '12%' }, rot: -12 },
+    { f: 'glicine-teal', style: { left: '-7%', top: '18%', width: '6%' }, rot: -8 },
+    { f: 'rosa-teal', style: { left: '-6.5%', top: '-11%', width: '10%' }, rot: 10 },
+    { f: 'fiorellini-lilla', style: { left: '24%', top: '-5%', width: '7%' } },
+    // mazzo in basso a destra
+    { f: 'ortensia-teal', style: { right: '-9%', bottom: '-14%', width: '30%' }, rot: 6 },
+    { f: 'peonia-lilla', style: { right: '14%', bottom: '-9%', width: '12%' }, rot: 10 },
+    { f: 'laterale-teal', style: { right: '-5%', bottom: '30%', width: '6%' }, rot: -20 },
+    { f: 'stella-teal-2', style: { right: '24%', bottom: '-6%', width: '7%' }, rot: 30 },
+    { f: 'rosa-lilla', style: { right: '-6%', bottom: '-12%', width: '7%' } }
+  ];
 
   function Hero({ t }) {
     const [img, setImg] = useState(null);
     const hero = C.config.hero;
     return (
       <section className="hero">
-        <picture>
-          <source srcSet={hero.src} type="image/webp" />
+        <div className="hero-mat">
+          <div className="hero-photo">
+            <picture>
+              <source srcSet={hero.src} type="image/webp" />
+              <img
+                ref={setImg}
+                className="hero-img"
+                src={hero.fallback}
+                alt={t.heroAlt}
+                fetchpriority="high"
+                style={{ objectPosition: hero.position }}
+              />
+            </picture>
+            <SunGlow img={img} />
+          </div>
+        </div>
+        {FLOWERS.map(({ f, style, rot }, i) => (
           <img
-            ref={setImg}
-            className="hero-img"
-            src={hero.fallback}
-            alt={t.heroAlt}
-            fetchpriority="high"
-            style={{ objectPosition: hero.position }}
+            key={i}
+            className="hero-flower"
+            src={'assets/fiori/' + f + '.webp'}
+            alt=""
+            aria-hidden="true"
+            decoding="async"
+            style={rot ? { ...style, transform: 'rotate(' + rot + 'deg)' } : style}
           />
-        </picture>
-        <SunGlow img={img} />
-        <TornEdge position="top" filterId="ptb" seed="18" />
-        <TornEdge position="bottom" filterId="pbb" seed="11" />
+        ))}
       </section>
     );
   }

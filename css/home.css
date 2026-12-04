@@ -1,11 +1,25 @@
-/* home.css — foto hero, bordi strappati, intro, countdown, CTA */
+/* home.css — foto incorniciata con fiori, intro, countdown, CTA */
 
+/* Foto come stampa su passe-partout bianco; proporzioni del file (1672×941) */
 .hero {
   position: relative;
+  width: min(78vw, 1180px);
+  aspect-ratio: 1672 / 941;
+  margin: 3.5vw auto 3vw;
+}
+
+.hero-mat {
+  position: absolute;
+  inset: 0;
+  padding: 12px;
+  background: var(--c-white);
+  box-shadow: 0 10px 34px rgba(61, 53, 66, .12);
+}
+
+.hero-photo {
+  position: relative;
   width: 100%;
-  height: clamp(540px, 56.3vw, 920px);
-  margin-top: clamp(-18px, -1.1vw, -7px);
-  margin-bottom: clamp(-18px, -1.1vw, -7px);
+  height: 100%;
   overflow: hidden;
   background: var(--c-hero-fallback);
 }
@@ -19,16 +33,15 @@
   object-position: 50% 70%;
 }
 
-/* Bordi strappati */
-.torn {
+/* Fiori della cornice: posizione e rotazione inline (page-home.jsx). Sotto l'header, sopra la foto. */
+.hero-flower {
   position: absolute;
-  left: 0;
-  width: 100%;
+  z-index: 1;
+  height: auto;
   pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 0 .35vw rgba(251, 249, 246, .6));
 }
-.torn--top { top: -1px; height: 7%; transform: scaleY(-1); }
-.torn--bottom { bottom: -1px; height: 8%; }
-.torn rect { fill: var(--c-bg); }
 
 /* Intro */
 .home-intro {
@@ -93,10 +106,8 @@
 }
 @media (hover: hover) { .cta:hover { background: var(--c-plum); color: var(--c-white); } }
 
-/* Telefono e tablet verticale: foto intera (stesse proporzioni del file, 1672×941) invece del ritaglio */
+/* Telefono e tablet verticale: foto più larga e passe-partout più sottile; i fiori seguono in proporzione */
 @media (max-width: 900px) {
-  .hero {
-    height: auto;
-    aspect-ratio: 1672 / 941;
-  }
+  .hero { width: 84vw; margin-bottom: 8vw; }
+  .hero-mat { padding: 6px; }
 }

@@ -73,6 +73,7 @@ input::placeholder { color: var(--c-placeholder); }
   display: flex;
   flex-direction: column;
   align-items: center;
+  overflow-x: clip; /* i fiori della cornice in home non devono creare scorrimento orizzontale */
   color: var(--c-text);
 }
 
@@ -93,7 +94,7 @@ input::placeholder { color: var(--c-placeholder); }
   padding: 0;
   font-family: var(--f-logo);
   font-weight: 700;
-  font-size: clamp(26px, 2.6vw, 30px);
+  font-size: clamp(30px, 3.1vw, 38px);
   line-height: 1;
   color: var(--c-plum);
   white-space: nowrap;
@@ -229,7 +230,7 @@ input::placeholder { color: var(--c-placeholder); }
     padding: 12px 20px 0;
   }
 
-  .logo { font-size: 27px; }
+  .logo { font-size: 31px; }
 
   .header-right { flex-wrap: nowrap; gap: 0; }
 
